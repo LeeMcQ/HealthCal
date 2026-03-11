@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ═══════════════════════════════════════════
+       CORE META — SEO + SOCIAL + PWA
+  ═══════════════════════════════════════════ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- Security -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Primary SEO -->
+  <title>Discover Your Health Age | Free SDA Health Expo Calculator 2026</title>
+  <meta name="description" content="Find out your true biological age with the same tests used at official Seventh-day Adventist Health Expos. Free assessment covering glucose, blood pressure, cholesterol, fitness, body composition & lifestyle — takes 3 minutes.">
+  <meta name="keywords" content="health age calculator, SDA health expo, biological age test, Adventist health, blood pressure screening, cholesterol test, BMI calculator, Harvard step test, peak flow test, NEWSTART lifestyle">
+  <meta name="author" content="SDA Health Ministries">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://healthage.sdaexpo.org/">
+
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SDA Health Expo — Health Age Calculator">
+  <meta property="og:title" content="How Old Is Your Body Really? Free Health Age Assessment">
+  <meta property="og:description" content="The same 8 clinical screenings used at real SDA Health Expos — free, private, and only 3 minutes. Discover your true biological age today.">
+  <meta property="og:url" content="https://healthage.sdaexpo.org/">
+  <meta property="og:image" content="https://healthage.sdaexpo.org/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@AdventistHealth">
+  <meta name="twitter:title" content="How Old Is Your Body Really? Free Health Age Assessment">
+  <meta name="twitter:description" content="Take the same tests as an official SDA Health Expo — glucose, blood pressure, cholesterol & more. Find your biological age free.">
+  <meta name="twitter:image" content="https://healthage.sdaexpo.org/og-image.jpg">
+
+  <!-- PWA -->
+  <meta name="theme-color" content="#064e3b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Health Age">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="#pwa-manifest" id="pwa-manifest-link">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SDA Health Expo — Health Age Calculator",
+    "url": "https://healthage.sdaexpo.org/",
+    "description": "Calculate your biological health age using the same 8 clinical screenings used at official Seventh-day Adventist Health Expos worldwide.",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Seventh-day Adventist Health Ministries",
+      "url": "https://www.adventist.org/health/"
+    }
+  }
+  </script>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <style>
+    /* ═══════════════ TOKENS ═══════════════ */
+    :root {
+      --ink:       #0a1628;
+      --ink-soft:  #3d4f6a;
+      --ink-muted: #8a9bbf;
+      --surface:   #f4f7f2;
+      --card:      #ffffff;
+      --border:    #dde6d8;
+
+      --g1: #064e3b;
+      --g2: #065f46;
+      --g3: #047857;
+      --accent: #10b981;
+      --accent-lt: #d1fae5;
+      --accent-xl: #ecfdf5;
+
+      --warn: #f59e0b;
+      --warn-lt: #fef3c7;
+      --danger: #ef4444;
+      --danger-lt: #fee2e2;
+
+      --radius-sm: 12px;
+      --radius: 20px;
+      --radius-lg: 32px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 2px 20px rgba(6,78,59,.08), 0 1px 4px rgba(0,0,0,.04);
+      --shadow-float: 0 12px 48px rgba(6,78,59,.18), 0 2px 8px rgba(0,0,0,.08);
+      --transition: all .25s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ═══════════════ RESET ═══════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    input, select { font-family: inherit; }
+
+    /* ═══════════════ ACCESSIBILITY ═══════════════ */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--g1);
+      color: #fff;
+      padding: .75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      z-index: 9999;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 1rem; }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* ═══════════════ NAV ═══════════════ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--g2), var(--accent));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(16,185,129,.3);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--g1);
+    }
+    .brand-sub {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .nav-links {
+      display: flex;
+      gap: .25rem;
+      align-items: center;
+      list-style: none;
+    }
+    .nav-links a {
+      display: block;
+      padding: .5rem .9rem;
+      border-radius: var(--radius-pill);
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { background: var(--accent-xl); color: var(--g2); }
+    .nav-cta {
+      padding: .55rem 1.3rem !important;
+      background: var(--g2) !important;
+      color: #fff !important;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 12px rgba(6,95,70,.25);
+    }
+    .nav-cta:hover { background: var(--g1) !important; transform: translateY(-1px); }
+
+    /* Mobile menu toggle */
+    .nav-toggle {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+    .nav-toggle:hover { background: var(--accent-xl); }
+
+    /* ═══════════════ HERO ═══════════════ */
+    .hero {
+      background: linear-gradient(160deg, #064e3b 0%, #065f46 45%, #047857 100%);
+      color: #fff;
+      padding: 5rem 1.5rem 7rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -80px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(16,185,129,.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -60px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(8px);
+      color: #a7f3d0;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .5rem 1.25rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.75rem;
+    }
+    .hero-h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: 1.25rem;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      background: linear-gradient(90deg, #6ee7b7, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: rgba(255,255,255,.75);
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.65;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .6rem;
+      margin-bottom: 2.5rem;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.15);
+      color: #d1fae5;
+      font-size: .78rem;
+      font-weight: 500;
+      padding: .35rem .9rem;
+      border-radius: var(--radius-pill);
+    }
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      background: #fff;
+      color: var(--g2);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 32px rgba(0,0,0,.2);
+      transition: var(--transition);
+    }
+    .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: #6ee7b7;
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: .75rem;
+      color: rgba(255,255,255,.6);
+      margin-top: .25rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .stat-divider {
+      width: 1px;
+      background: rgba(255,255,255,.15);
+      align-self: stretch;
+    }
+
+    /* ═══════════════ TRUST BAR ═══════════════ */
+    .trust-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+    }
+    .trust-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .8rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .trust-item i { color: var(--accent); font-size: .9rem; }
+
+    /* ═══════════════ SECTION WRAPPER ═══════════════ */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .75rem;
+    }
+    .section-h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .section-sub {
+      margin-top: .75rem;
+      font-size: 1rem;
+      color: var(--ink-soft);
+      max-width: 500px;
+    }
+
+    /* ═══════════════ HOW IT WORKS ═══════════════ */
+    .hiw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .hiw-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      transition: var(--transition);
+    }
+    .hiw-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-float); }
+    .hiw-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .hiw-step {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .4rem;
+    }
+    .hiw-title { font-size: 1.05rem; font-weight: 600; margin-bottom: .5rem; }
+    .hiw-desc { font-size: .88rem; color: var(--ink-soft); line-height: 1.6; }
+
+    /* ═══════════════ TESTS GRID ═══════════════ */
+    .tests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .test-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      transition: var(--transition);
+    }
+    .test-card:hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-lt); }
+    .test-emoji { font-size: 1.75rem; }
+    .test-name { font-weight: 600; font-size: .92rem; }
+    .test-desc { font-size: .8rem; color: var(--ink-soft); line-height: 1.5; }
+    .test-tag {
+      display: inline-block;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: var(--accent-xl);
+      color: var(--g2);
+      padding: .25rem .65rem;
+      border-radius: var(--radius-pill);
+      margin-top: .25rem;
+      width: fit-content;
+    }
+
+    /* ═══════════════ CALCULATOR ═══════════════ */
+    #calculator {
+      background: linear-gradient(160deg, #064e3b 0%, #065f46 100%);
+      padding: 5rem 1.5rem;
+    }
+    .calc-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .calc-header { text-align: center; margin-bottom: 3rem; color: #fff; }
+    .calc-header .section-label { color: #6ee7b7; }
+    .calc-header .section-h2 { color: #fff; }
+    .calc-header .section-sub { color: rgba(255,255,255,.7); }
+
+    .calc-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-float);
+    }
+
+    /* Progress track */
+    .progress-track {
+      height: 5px;
+      background: var(--accent-xl);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #34d399);
+      transition: width .6s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Step tabs */
+    .step-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .step-tabs::-webkit-scrollbar { display: none; }
+    .step-tab {
+      flex: 1;
+      min-width: 80px;
+      padding: 1rem .75rem;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+      border-bottom: 3px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+    }
+    .step-tab.active { color: var(--g2); border-bottom-color: var(--accent); }
+    .step-tab.done { color: var(--accent); }
+    .step-tab i { font-size: 1rem; }
+
+    /* Step panes */
+    .step-pane { display: none; padding: 2.5rem; }
+    .step-pane.active { display: block; animation: fadeUp .3s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .pane-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      margin-bottom: .35rem;
+    }
+    .pane-sub { font-size: .88rem; color: var(--ink-soft); margin-bottom: 2rem; }
+
+    /* Form elements */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: .45rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: .02em;
+    }
+    .form-input {
+      width: 100%;
+      padding: .9rem 1.1rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--card);
+      transition: var(--transition);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-lt); }
+    .form-input.error { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-lt); }
+    .form-error {
+      font-size: .75rem;
+      color: var(--danger);
+      display: none;
+    }
+    .form-error.show { display: block; }
+
+    /* Toggle group */
+    .toggle-group {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .toggle-btn {
+      flex: 1;
+      min-width: 80px;
+      padding: .75rem .5rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      background: var(--card);
+      transition: var(--transition);
+      text-align: center;
+    }
+    .toggle-btn:hover { border-color: var(--accent); color: var(--g2); }
+    .toggle-btn.sel {
+      border-color: var(--accent);
+      background: var(--accent-xl);
+      color: var(--g2);
+      font-weight: 600;
+    }
+    .toggle-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    /* Clinical card */
+    .clinical-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .clinical-header {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+    }
+    .clinical-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .clinical-label { font-weight: 600; font-size: .95rem; }
+    .clinical-sub { font-size: .78rem; color: var(--ink-muted); margin-top: .15rem; }
+    .clinical-input {
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--card);
+      text-align: center;
+      transition: var(--transition);
+    }
+    .clinical-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-lt); }
+    .clinical-unit { font-size: .75rem; color: var(--ink-muted); text-align: center; margin-top: .25rem; }
+    .clinical-hint {
+      font-size: .75rem;
+      color: var(--ink-soft);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .6rem .85rem;
+      line-height: 1.5;
+    }
+    .clinical-hint strong { color: var(--g2); }
+
+    /* Range indicator */
+    .range-row {
+      display: flex;
+      gap: .4rem;
+      font-size: .7rem;
+      font-weight: 600;
+    }
+    .range-seg {
+      flex: 1;
+      padding: .3rem .4rem;
+      border-radius: 6px;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .range-good  { background: #d1fae5; color: #065f46; }
+    .range-warn  { background: #fef3c7; color: #92400e; }
+    .range-bad   { background: #fee2e2; color: #991b1b; }
+
+    /* Nav buttons */
+    .step-nav {
+      display: flex;
+      gap: .75rem;
+      padding: 0 2.5rem 2.5rem;
+    }
+    .btn-back {
+      padding: .9rem 1.75rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--card);
+      transition: var(--transition);
+    }
+    .btn-back:hover { border-color: var(--accent); color: var(--g2); }
+    .btn-next {
+      flex: 1;
+      padding: .9rem 1.75rem;
+      background: var(--g2);
+      color: #fff;
+      border-radius: var(--radius-pill);
+      font-size: .95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(6,95,70,.25);
+    }
+    .btn-next:hover { background: var(--g1); transform: translateY(-1px); }
+    .btn-next:disabled { opacity: .55; pointer-events: none; }
+
+    /* ═══════════════ RESULTS ═══════════════ */
+    .result-hero {
+      text-align: center;
+      padding: 2.5rem 2.5rem 2rem;
+      background: linear-gradient(160deg, #f0fdf4, #ecfdf5);
+      border-bottom: 1px solid var(--border);
+    }
+    .result-age-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(5rem, 18vw, 8rem);
+      line-height: 1;
+      color: var(--g2);
+      letter-spacing: -.04em;
+    }
+    .result-age-label {
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-top: -.25rem;
+    }
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .65rem 1.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 1.25rem;
+    }
+    .badge-good { background: var(--accent-lt); color: var(--g2); }
+    .badge-warn { background: var(--warn-lt); color: #92400e; }
+    .badge-bad  { background: var(--danger-lt); color: #991b1b; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      padding: 2rem 2.5rem;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .metric-label { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+    .metric-value { font-family: 'DM Serif Display', serif; font-size: 2.25rem; color: var(--ink); line-height: 1.1; margin-top: .25rem; }
+    .metric-tag {
+      display: inline-block;
+      margin-top: .5rem;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: .2rem .65rem;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .tag-good { background: var(--accent-lt); color: var(--g2); }
+    .tag-warn { background: var(--warn-lt); color: #92400e; }
+    .tag-bad  { background: var(--danger-lt); color: #991b1b; }
+
+    .score-bar-wrap { grid-column: 1 / -1; }
+    .score-bar-track { height: 10px; background: var(--border); border-radius: var(--radius-pill); overflow: hidden; margin-top: .75rem; }
+    .score-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #34d399); border-radius: var(--radius-pill); transition: width 1s cubic-bezier(.4,0,.2,1); }
+
+    /* Breakdown */
+    .breakdown-section { padding: 0 2.5rem 2rem; }
+    .breakdown-title {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: .75rem;
+    }
+    .breakdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+    }
+    .bk-left { display: flex; align-items: center; gap: .75rem; }
+    .bk-emoji { font-size: 1.3rem; }
+    .bk-name { font-size: .88rem; font-weight: 600; color: var(--ink); }
+    .bk-val {
+      font-size: .9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: .25rem .6rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .bk-pos { background: var(--accent-lt); color: var(--g2); }
+    .bk-neg { background: var(--danger-lt); color: #991b1b; }
+    .bk-neu { background: var(--warn-lt); color: #92400e; }
+
+    /* Action plan */
+    .action-section {
+      margin: 0 2.5rem 2.5rem;
+      background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .action-header {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.25rem;
+    }
+    .action-header i { color: var(--g2); font-size: 1.2rem; }
+    .action-header span { font-weight: 700; color: var(--g2); font-size: .9rem; letter-spacing: .05em; text-transform: uppercase; }
+    .action-list { display: flex; flex-direction: column; gap: .75rem; }
+    .action-item {
+      display: flex;
+      gap: .85rem;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid #d1fae5;
+      border-radius: 12px;
+      padding: .9rem 1.1rem;
+    }
+    .action-icon { color: var(--g2); font-size: .9rem; margin-top: .15rem; flex-shrink: 0; }
+    .action-text { font-size: .87rem; color: var(--ink-soft); line-height: 1.55; }
+    .action-text strong { color: var(--ink); }
+
+    /* Result footer buttons */
+    .result-footer {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      padding: 0 2.5rem 2.5rem;
+    }
+    .btn-restart {
+      flex: 1;
+      min-width: 140px;
+      padding: .9rem 1.5rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--card);
+      transition: var(--transition);
+      text-align: center;
+    }
+    .btn-restart:hover { border-color: var(--g2); color: var(--g2); }
+    .btn-print {
+      flex: 1;
+      min-width: 140px;
+      padding: .9rem 1.5rem;
+      background: var(--g2);
+      color: #fff;
+      border-radius: var(--radius-pill);
+      font-size: .9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      transition: var(--transition);
+    }
+    .btn-print:hover { background: var(--g1); }
+    .btn-share {
+      flex: 1;
+      min-width: 140px;
+      padding: .9rem 1.5rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--ink-soft);
+      border-radius: var(--radius-pill);
+      font-size: .9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      transition: var(--transition);
+    }
+    .btn-share:hover { border-color: var(--accent); color: var(--g2); }
+
+    .result-disclaimer {
+      text-align: center;
+      font-size: .72rem;
+      color: var(--ink-muted);
+      padding: 0 2.5rem 2rem;
+      line-height: 1.6;
+    }
+
+    /* ═══════════════ NEWSTART SECTION ═══════════════ */
+    .newstart {
+      background: var(--ink);
+      color: #fff;
+      padding: 5rem 1.5rem;
+    }
+    .newstart-inner { max-width: 1100px; margin: 0 auto; }
+    .newstart .section-h2 { color: #fff; }
+    .newstart .section-label { color: #6ee7b7; }
+    .newstart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .ns-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      transition: var(--transition);
+    }
+    .ns-card:hover { background: rgba(255,255,255,.1); transform: translateY(-3px); }
+    .ns-letter {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      color: #6ee7b7;
+      line-height: 1;
+    }
+    .ns-word { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: .2rem; }
+    .ns-desc { font-size: .82rem; color: rgba(255,255,255,.55); margin-top: .65rem; line-height: 1.55; }
+
+    /* ═══════════════ RESEARCH ═══════════════ */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .research-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: var(--transition);
+    }
+    .research-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); }
+    .research-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      color: var(--accent);
+    }
+    .research-claim { font-weight: 600; font-size: .95rem; margin-top: .25rem; }
+    .research-src { font-size: .75rem; color: var(--ink-muted); margin-top: .5rem; }
+
+    /* ═══════════════ FAQ ═══════════════ */
+    .faq-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: .75rem; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      text-align: left;
+      color: var(--ink);
+      background: none;
+      border: none;
+    }
+    .faq-q:hover { background: var(--accent-xl); }
+    .faq-q i { color: var(--accent); flex-shrink: 0; transition: transform .3s; }
+    .faq-q.open i { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 1.5rem 1.25rem;
+      font-size: .88rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+    .faq-a.open { display: block; animation: fadeUp .2s ease; }
+
+    /* ═══════════════ FOOTER ═══════════════ */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.55);
+      padding: 3rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .footer-brand {
+      font-family: 'DM Serif Display', serif;
+      color: #fff;
+      font-size: 1.2rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-links a {
+      font-size: .8rem;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: #6ee7b7; }
+    .footer-copy { font-size: .75rem; line-height: 1.7; max-width: 560px; }
+
+    /* ═══════════════ BACK TO TOP ═══════════════ */
+    #back-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 48px; height: 48px;
+      background: var(--g2);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 16px rgba(6,95,70,.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 200;
+    }
+    #back-top.show { opacity: 1; pointer-events: auto; }
+    #back-top:hover { background: var(--g1); transform: translateY(-2px); }
+
+    /* ═══════════════ TOAST ═══════════════ */
+    #toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: .75rem 1.5rem;
+      border-radius: var(--radius-pill);
+      font-size: .85rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all .3s;
+      z-index: 999;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ═══════════════ PRINT ═══════════════ */
+    @media print {
+      .nav, .hero, .hiw-section, .tests-section, .newstart, .research-section, .faq-section, footer, #back-top,
+      .step-tabs, .step-nav, .result-footer, .step-pane:not(.active) { display: none !important; }
+      #calculator { background: #fff !important; padding: 0 !important; }
+      .calc-card { box-shadow: none !important; border: 1px solid #ddd !important; }
+      body { background: #fff; }
+    }
+
+    /* ═══════════════ RESPONSIVE ═══════════════ */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 1rem; gap: .25rem; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+      .nav-links.open a { border-radius: var(--radius-sm); padding: .75rem 1rem; }
+      .nav-toggle { display: flex; }
+      .nav { position: relative; }
+
+      .hero { padding: 3.5rem 1.25rem 5rem; }
+      .hero-stats { gap: 1.25rem; }
+      .stat-divider { display: none; }
+
+      .step-pane { padding: 1.5rem; }
+      .step-nav { padding: 0 1.5rem 1.5rem; }
+      .result-hero { padding: 2rem 1.5rem 1.5rem; }
+      .result-grid { padding: 1.5rem; }
+      .breakdown-section { padding: 0 1.5rem 1.5rem; }
+      .action-section { margin: 0 1.5rem 1.5rem; }
+      .result-footer { padding: 0 1.5rem 1.5rem; flex-direction: column; }
+      .result-disclaimer { padding: 0 1.5rem 1.5rem; }
+
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-stats { flex-direction: column; gap: 1rem; }
+      .hero-pill { font-size: .7rem; }
+      .step-tab { font-size: .68rem; padding: .75rem .4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Skip navigation -->
+  <a href="#calculator" class="skip-link">Skip to calculator</a>
+
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand" aria-label="SDA Health Expo — Home">
+        <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="brand-text">
+          <span class="brand-title">Health Age</span>
+          <span class="brand-sub">SDA Expo Calculator</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#about">How It Works</a></li>
+        <li><a href="#tests">Screenings</a></li>
+        <li><a href="#newstart">NEWSTART</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#calculator" class="nav-cta">Start Free Test</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <header class="hero" role="banner">
+    <div class="hero-inner">
+      <div class="hero-badge" aria-label="Free · No account needed">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        Free · Private · No Account Needed
+      </div>
+      <h1 class="hero-h1">
+        How old is your<br>
+        body <em>really?</em>
+      </h1>
+      <p class="hero-sub">
+        The same 8 clinical screenings used at official Seventh-day Adventist Health Expos — now free, online, and available in under 3 minutes.
+      </p>
+      <div class="hero-pills" role="list" aria-label="Included screenings">
+        <span class="hero-pill" role="listitem"><i class="fa-solid fa-droplet" aria-hidden="true"></i> Blood Glucose</span>
+        <span class="hero-pill" role="listitem"><i class="fa-solid fa-heart" aria-hidden="true"></i> Blood Pressure</span>
+        <span class="hero-pill" role="listitem"><i class="fa-solid fa-vial" aria-hidden="true"></i> Cholesterol</span>
+        <span class="hero-pill" role="listitem"><i class="fa-solid fa-lungs" aria-hidden="true"></i> Peak Flow</span>
+        <span class="hero-pill" role="listitem"><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i> Waist</span>
+        <span class="hero-pill" role="listitem"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Body Fat</span>
+        <span class="hero-pill" role="listitem"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> Harvard Step</span>
+        <span class="hero-pill" role="listitem"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Alameda 7 Lifestyle</span>
+      </div>
+      <a href="#calculator" class="btn-hero">
+        <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+        Discover My Health Age
+      </a>
+      <div class="hero-stats" role="list" aria-label="Statistics">
+        <div class="hero-stat" role="listitem">
+          <div class="hero-stat-num">3 min</div>
+          <div class="hero-stat-label">Average time</div>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="hero-stat" role="listitem">
+          <div class="hero-stat-num">14</div>
+          <div class="hero-stat-label">Health factors</div>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="hero-stat" role="listitem">
+          <div class="hero-stat-num">8</div>
+          <div class="hero-stat-label">Clinical screenings</div>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="hero-stat" role="listitem">
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">Free & private</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Trust bar -->
+  <div class="trust-bar" role="complementary" aria-label="Trust indicators">
+    <div class="trust-bar-inner">
+      <div class="trust-item"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Based on Alameda County Study</div>
+      <div class="trust-item"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Adventist Health Studies (1 & 2)</div>
+      <div class="trust-item"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ADA / AHA / ACSM Guidelines</div>
+      <div class="trust-item"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> No data stored or shared</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+  <section id="about" class="section" aria-labelledby="hiw-heading">
+    <div class="section-label">Simple process</div>
+    <h2 id="hiw-heading" class="section-h2">How the Health Age Assessment Works</h2>
+    <p class="section-sub">Mirroring the exact flow volunteers use at every official SDA Health Expo worldwide.</p>
+    <div class="hiw-grid">
+      <div class="hiw-card">
+        <div class="hiw-icon" style="background:#ecfdf5;color:#065f46;" aria-hidden="true"><i class="fa-solid fa-user"></i></div>
+        <div class="hiw-step">Step 1</div>
+        <div class="hiw-title">Personal Details</div>
+        <p class="hiw-desc">Age, height, weight, and gender — the baseline variables used in every health age formula.</p>
+      </div>
+      <div class="hiw-card">
+        <div class="hiw-icon" style="background:#fef3c7;color:#92400e;" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></div>
+        <div class="hiw-step">Step 2</div>
+        <div class="hiw-title">Lifestyle Habits</div>
+        <p class="hiw-desc">The Alameda 7 questionnaire: sleep, exercise, smoking, alcohol, diet, snacking, and breakfast habits.</p>
+      </div>
+      <div class="hiw-card">
+        <div class="hiw-icon" style="background:#ede9fe;color:#5b21b6;" aria-hidden="true"><i class="fa-solid fa-flask-vial"></i></div>
+        <div class="hiw-step">Step 3</div>
+        <div class="hiw-title">Clinical Screenings</div>
+        <p class="hiw-desc">Glucose, blood pressure, cholesterol, body fat %, Harvard Step fitness test, peak flow, and waist measurement.</p>
+      </div>
+      <div class="hiw-card">
+        <div class="hiw-icon" style="background:#fce7f3;color:#9d174d;" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="hiw-step">Step 4</div>
+        <div class="hiw-title">Health Age + Action Plan</div>
+        <p class="hiw-desc">Your biological Health Age, a full breakdown of every factor, and a personalised action plan — the same counselling printout used at real expos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SCREENINGS ═══════════════ -->
+  <section id="tests" class="section" style="padding-top:0" aria-labelledby="tests-heading">
+    <div class="section-label">8 Official tests</div>
+    <h2 id="tests-heading" class="section-h2">Every Screening Used at Real SDA Health Expos</h2>
+    <p class="section-sub">From community events in Papua New Guinea to South Africa — these are the universal tests.</p>
+    <div class="tests-grid">
+      <div class="test-card">
+        <div class="test-emoji" aria-hidden="true">🩸</div>
+        <div class="test-name">Diabetes Screening</div>
+        <p class="test-desc">Fasting blood glucose via finger-prick. Normal: below 100 mg/dL. Pre-diabetes: 100–125. Diabetes: 126+.</p>
+        <span class="test-tag">ADA Guidelines</span>
+      </div>
+      <div class="test-card">
+        <div class="test-emoji" aria-hidden="true">❤️</div>
+        <div class="test-name">Blood Pressure</div>
+        <p class="test-desc">Systolic and diastolic measurement. Optimal: below 120/80 mmHg. Stage 2 hypertension: 140/90+.</p>
+        <span class="test-tag">AHA Guidelines</span>
+      </div>
+      <div class="test-card">
+        <div class="test-emoji" aria-hidden="true">🧪</div>
+        <div class="test-name">Total Cholesterol</div>
+        <p class="test-desc">Finger-prick lipid screen. Desirable: below 200 mg/dL. Borderline high: 200–239. High: 240+.</p>
+        <span class="test-tag">ACC/AHA</span>
+      </div>
+      <div class="test-card">
+        <div class="test-emoji" aria-hidden="true">📏</div>
+        <div class="test-name">Body Fat & BMI</div>
+        <p class="test-desc">Body mass index and estimated body fat percentage — key markers of metabolic health and disease risk.</p>
+        <span class="test-tag">WHO Standards</span>
+      </div>
+      <div class="test-card">
+        <div class="test-emoji" aria-hidden="true">🏃</div>
+        <div class="test-name">Harvard Step Test</div>
+        <p class="test-desc">3-minute step routine. Recovery heart rate measured 1 minute after. Lower = fitter cardiovascular system.</p>
+        <span class="test-tag">ACSM Standard</span>
+      </div>
+      <div class="test-card">
+        <div class="test-emoji" aria-hidden="true">🌬️</div>
+        <div class="test-name">Peak Flow Breathing</div>
+        <p class="test-desc">Maximum exhalation rate (L/min). Screens for asthma and lung function. Compared against age-height norms.</p>
+        <span class="test-tag">BTS Guidelines</span>
+      </div>
+      <div class="test-card">
+        <div class="test-emoji" aria-hidden="true">📐</div>
+        <div class="test-name">Waist Circumference</div>
+        <p class="test-desc">Measured at the navel. Central obesity risk: men above 102 cm, women above 88 cm.</p>
+        <span class="test-tag">IDF Criteria</span>
+      </div>
+      <div class="test-card">
+        <div class="test-emoji" aria-hidden="true">📋</div>
+        <div class="test-name">Alameda 7 Lifestyle</div>
+        <p class="test-desc">Pioneering long-term study linking 7 daily habits (sleep, exercise, smoking, alcohol, diet, weight, breakfast) to longevity.</p>
+        <span class="test-tag">Berkman & Breslow</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CALCULATOR ═══════════════ -->
+  <section id="calculator" aria-labelledby="calc-heading">
+    <div class="calc-wrap">
+      <div class="calc-header">
+        <div class="section-label">Your Assessment</div>
+        <h2 id="calc-heading" class="section-h2">Discover Your Health Age</h2>
+        <p class="section-sub" style="margin:0 auto;color:rgba(255,255,255,.65);">Takes about 3 minutes. All data stays on your device — nothing is sent anywhere.</p>
+      </div>
+
+      <div class="calc-card" role="main">
+        <!-- Progress -->
+        <div class="progress-track" role="progressbar" aria-label="Assessment progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-wrap">
+          <div class="progress-fill" id="progress-fill" style="width:25%"></div>
+        </div>
+
+        <!-- Tab indicators -->
+        <nav class="step-tabs" aria-label="Assessment steps">
+          <div class="step-tab active" id="tab-1" aria-current="step"><i class="fa-solid fa-user" aria-hidden="true"></i>Personal</div>
+          <div class="step-tab" id="tab-2"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i>Lifestyle</div>
+          <div class="step-tab" id="tab-3"><i class="fa-solid fa-flask-vial" aria-hidden="true"></i>Clinical</div>
+          <div class="step-tab" id="tab-4"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Results</div>
+        </nav>
+
+        <!-- ── STEP 1: Personal ── -->
+        <div class="step-pane active" id="pane-1" role="tabpanel" aria-labelledby="tab-1">
+          <h3 class="pane-title">Personal Information</h3>
+          <p class="pane-sub">Your age, body size and gender are the baseline variables for every Health Age calculation.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="age">Chronological Age <abbr title="required">*</abbr></label>
+              <input class="form-input" type="number" id="age" name="age" min="18" max="100" value="45" aria-required="true" aria-describedby="age-err">
+              <span class="form-error" id="age-err" role="alert">Please enter an age between 18 and 100.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="height">Height (cm) <abbr title="required">*</abbr></label>
+              <input class="form-input" type="number" id="height" name="height" min="100" max="250" value="168" aria-required="true" aria-describedby="height-err">
+              <span class="form-error" id="height-err" role="alert">Please enter a height between 100 and 250 cm.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="weight">Weight (kg) <abbr title="required">*</abbr></label>
+              <input class="form-input" type="number" id="weight" name="weight" min="30" max="250" value="72" aria-required="true" aria-describedby="weight-err">
+              <span class="form-error" id="weight-err" role="alert">Please enter a weight between 30 and 250 kg.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="gender-label">Gender</label>
+              <div class="toggle-group" role="radiogroup" aria-labelledby="gender-label">
+                <button type="button" class="toggle-btn" data-field="gender" data-value="Male" role="radio" aria-checked="false">Male</button>
+                <button type="button" class="toggle-btn sel" data-field="gender" data-value="Female" role="radio" aria-checked="true">Female</button>
+                <button type="button" class="toggle-btn" data-field="gender" data-value="Other" role="radio" aria-checked="false">Other</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── STEP 2: Lifestyle ── -->
+        <div class="step-pane" id="pane-2" role="tabpanel" aria-labelledby="tab-2">
+          <h3 class="pane-title">Daily Lifestyle Habits</h3>
+          <p class="pane-sub">Based on the Alameda County 7 Habits Study — the gold standard for lifestyle-longevity research since 1965.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" id="smoking-label">Do you currently smoke?</label>
+              <div class="toggle-group" role="radiogroup" aria-labelledby="smoking-label">
+                <button type="button" class="toggle-btn sel" data-field="smoking" data-value="No" role="radio" aria-checked="true">No / Quit &gt;5 yrs</button>
+                <button type="button" class="toggle-btn" data-field="smoking" data-value="Yes" role="radio" aria-checked="false">Yes</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exercise">Exercise days/week (30+ min)</label>
+              <select class="form-input" id="exercise" aria-label="Days per week of exercise">
+                <option value="0">0 days — sedentary</option>
+                <option value="1-2" selected>1–2 days — light activity</option>
+                <option value="3+">3+ days — meets guidelines</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sleep">Average sleep per night (hours)</label>
+              <input class="form-input" type="number" id="sleep" min="3" max="12" step="0.5" value="7" aria-label="Hours of sleep per night">
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="breakfast-label">Eat breakfast almost every day?</label>
+              <div class="toggle-group" role="radiogroup" aria-labelledby="breakfast-label">
+                <button type="button" class="toggle-btn sel" data-field="breakfast" data-value="Yes" role="radio" aria-checked="true">Yes</button>
+                <button type="button" class="toggle-btn" data-field="breakfast" data-value="No" role="radio" aria-checked="false">No</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="snacks-label">Snacking between meals?</label>
+              <div class="toggle-group" role="radiogroup" aria-labelledby="snacks-label">
+                <button type="button" class="toggle-btn sel" data-field="snacks" data-value="No" role="radio" aria-checked="true">Rarely / Never</button>
+                <button type="button" class="toggle-btn" data-field="snacks" data-value="Yes" role="radio" aria-checked="false">Often</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="alcohol">Max drinks in one sitting</label>
+              <select class="form-input" id="alcohol" aria-label="Maximum drinks in one sitting">
+                <option value="0-2" selected>0–2 (low / none)</option>
+                <option value="3-4">3–4 (moderate)</option>
+                <option value="5+">5+ (heavy)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="diet">Typical diet pattern</label>
+              <select class="form-input" id="diet" aria-label="Diet pattern">
+                <option value="plant" selected>Mostly plants — vegetarian / vegan / WFPB</option>
+                <option value="balanced">Balanced omnivore — varied whole foods</option>
+                <option value="heavy">High in processed / red meat, low vegetables</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── STEP 3: Clinical ── -->
+        <div class="step-pane" id="pane-3" role="tabpanel" aria-labelledby="tab-3">
+          <h3 class="pane-title">Clinical Screenings</h3>
+          <p class="pane-sub">Enter your latest results, or use the defaults (typical healthy adult). Identical to expo finger-prick stations.</p>
+          <div class="form-grid">
+
+            <div class="clinical-card">
+              <div class="clinical-header">
+                <div class="clinical-icon" style="background:#fee2e2;color:#dc2626;"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
+                <div>
+                  <div class="clinical-label">Fasting Blood Glucose</div>
+                  <div class="clinical-sub">Diabetes Screening</div>
+                </div>
+              </div>
+              <input class="clinical-input" type="number" id="glucose" value="92" min="40" max="400" aria-label="Fasting blood glucose in mg/dL">
+              <div class="clinical-unit">mg/dL</div>
+              <div class="range-row" aria-label="Glucose reference ranges">
+                <div class="range-seg range-good">&lt;100<br>Normal</div>
+                <div class="range-seg range-warn">100–125<br>Pre-diabetic</div>
+                <div class="range-seg range-bad">126+<br>Diabetic</div>
+              </div>
+              <div class="clinical-hint"><strong>Tip:</strong> Fasting means no food for 8+ hours. Normal fasting glucose: 70–99 mg/dL (ADA).</div>
+            </div>
+
+            <div class="clinical-card">
+              <div class="clinical-header">
+                <div class="clinical-icon" style="background:#ffe4e6;color:#e11d48;"><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
+                <div>
+                  <div class="clinical-label">Blood Pressure</div>
+                  <div class="clinical-sub">Cardiovascular Risk</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+                <div>
+                  <div class="clinical-unit" style="text-align:left;margin-bottom:.25rem;font-weight:600;">Systolic</div>
+                  <input class="clinical-input" type="number" id="systolic" value="118" min="60" max="250" aria-label="Systolic blood pressure in mmHg">
+                </div>
+                <div>
+                  <div class="clinical-unit" style="text-align:left;margin-bottom:.25rem;font-weight:600;">Diastolic</div>
+                  <input class="clinical-input" type="number" id="diastolic" value="76" min="40" max="150" aria-label="Diastolic blood pressure in mmHg">
+                </div>
+              </div>
+              <div class="clinical-unit">mmHg</div>
+              <div class="range-row">
+                <div class="range-seg range-good">&lt;120/80<br>Normal</div>
+                <div class="range-seg range-warn">120–139<br>Elevated</div>
+                <div class="range-seg range-bad">140+<br>High</div>
+              </div>
+            </div>
+
+            <div class="clinical-card">
+              <div class="clinical-header">
+                <div class="clinical-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fa-solid fa-vial" aria-hidden="true"></i></div>
+                <div>
+                  <div class="clinical-label">Total Cholesterol</div>
+                  <div class="clinical-sub">Finger-prick lipid screen</div>
+                </div>
+              </div>
+              <input class="clinical-input" type="number" id="cholesterol" value="185" min="50" max="500" aria-label="Total cholesterol in mg/dL">
+              <div class="clinical-unit">mg/dL</div>
+              <div class="range-row">
+                <div class="range-seg range-good">&lt;200<br>Desirable</div>
+                <div class="range-seg range-warn">200–239<br>Borderline</div>
+                <div class="range-seg range-bad">240+<br>High</div>
+              </div>
+            </div>
+
+            <div class="clinical-card">
+              <div class="clinical-header">
+                <div class="clinical-icon" style="background:#fef9c3;color:#b45309;"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+                <div>
+                  <div class="clinical-label">Body Fat %</div>
+                  <div class="clinical-sub">Body Composition Analysis</div>
+                </div>
+              </div>
+              <input class="clinical-input" type="number" id="bodyfat" value="24" min="5" max="60" aria-label="Body fat percentage">
+              <div class="clinical-unit">% body fat</div>
+              <div class="range-row">
+                <div class="range-seg range-good">M:8–20%<br>F:20–32%</div>
+                <div class="range-seg range-warn">Borderline<br>+4–8%</div>
+                <div class="range-seg range-bad">Obese<br>+8%+</div>
+              </div>
+            </div>
+
+            <div class="clinical-card">
+              <div class="clinical-header">
+                <div class="clinical-icon" style="background:#f3e8ff;color:#9333ea;"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></div>
+                <div>
+                  <div class="clinical-label">Harvard Step Test</div>
+                  <div class="clinical-sub">Recovery HR (1 min after test)</div>
+                </div>
+              </div>
+              <input class="clinical-input" type="number" id="harvard_hr" value="105" min="50" max="220" aria-label="Heart rate 1 minute after Harvard Step Test">
+              <div class="clinical-unit">beats per minute</div>
+              <div class="range-row">
+                <div class="range-seg range-good">&lt;100<br>Excellent</div>
+                <div class="range-seg range-warn">100–110<br>Good</div>
+                <div class="range-seg range-bad">111+<br>Poor</div>
+              </div>
+              <div class="clinical-hint"><strong>How to do it:</strong> Step up/down on a 45 cm step for 3 minutes at 96 steps/min. Sit and count pulse for 1 minute.</div>
+            </div>
+
+            <div class="clinical-card">
+              <div class="clinical-header">
+                <div class="clinical-icon" style="background:#cffafe;color:#0e7490;"><i class="fa-solid fa-lungs" aria-hidden="true"></i></div>
+                <div>
+                  <div class="clinical-label">Peak Flow Rate</div>
+                  <div class="clinical-sub">Lung capacity screening</div>
+                </div>
+              </div>
+              <input class="clinical-input" type="number" id="peakflow" value="480" min="100" max="900" aria-label="Peak flow rate in litres per minute">
+              <div class="clinical-unit">L/min</div>
+              <div class="range-row">
+                <div class="range-seg range-good">&gt;90%<br>Predicted</div>
+                <div class="range-seg range-warn">70–90%<br>Borderline</div>
+                <div class="range-seg range-bad">&lt;70%<br>Low</div>
+              </div>
+            </div>
+
+            <div class="clinical-card" style="grid-column:1/-1">
+              <div class="clinical-header">
+                <div class="clinical-icon" style="background:#fff7ed;color:#ea580c;"><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i></div>
+                <div>
+                  <div class="clinical-label">Waist Circumference</div>
+                  <div class="clinical-sub">Central obesity & metabolic risk — measured at the navel</div>
+                </div>
+              </div>
+              <div style="max-width:240px;margin:0 auto;">
+                <input class="clinical-input" type="number" id="waist" value="88" min="40" max="200" aria-label="Waist circumference in cm">
+                <div class="clinical-unit">cm</div>
+              </div>
+              <div class="range-row" style="max-width:400px;margin:.75rem auto 0;">
+                <div class="range-seg range-good">Men &lt;102<br>Women &lt;88</div>
+                <div class="range-seg range-warn">Borderline<br>Risk</div>
+                <div class="range-seg range-bad">High<br>Risk</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── STEP 4: Results ── -->
+        <div class="step-pane" id="pane-4" role="tabpanel" aria-labelledby="tab-4">
+          <!-- Result hero -->
+          <div class="result-hero" aria-live="polite" aria-atomic="true">
+            <div class="result-age-num" id="result-age" aria-label="Your Health Age">—</div>
+            <div class="result-age-label">Your Health Age</div>
+            <div id="result-badge" class="result-badge badge-good" role="status">Calculating…</div>
+          </div>
+
+          <!-- Metrics -->
+          <div class="result-grid">
+            <div class="metric-card">
+              <div class="metric-label">BMI</div>
+              <div class="metric-value" id="bmi-val">—</div>
+              <div id="bmi-tag" class="metric-tag tag-good">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Blood Glucose</div>
+              <div class="metric-value" id="gluc-val">—</div>
+              <div id="gluc-tag" class="metric-tag">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Blood Pressure</div>
+              <div class="metric-value" id="bp-val">—</div>
+              <div id="bp-tag" class="metric-tag">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Cholesterol</div>
+              <div class="metric-value" id="chol-val">—</div>
+              <div id="chol-tag" class="metric-tag">—</div>
+            </div>
+            <div class="metric-card score-bar-wrap">
+              <div class="metric-label">SDA Expo Score</div>
+              <div style="display:flex;align-items:baseline;gap:.5rem;margin-top:.25rem;">
+                <div class="metric-value" id="score-num">—</div>
+                <div style="font-size:1.1rem;color:var(--ink-muted);">/ 14 healthy markers</div>
+              </div>
+              <div class="score-bar-track" role="progressbar" aria-label="Health score" aria-valuenow="0" aria-valuemax="14" id="score-bar-wrap">
+                <div class="score-bar-fill" id="score-bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Breakdown -->
+          <div class="breakdown-section">
+            <div class="breakdown-title">What affected your Health Age</div>
+            <div class="breakdown-grid" id="breakdown-grid"></div>
+          </div>
+
+          <!-- Action plan -->
+          <div class="action-section">
+            <div class="action-header">
+              <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+              <span>Your Personalised Action Plan</span>
+            </div>
+            <div class="action-list" id="action-list"></div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="result-footer">
+            <button class="btn-restart" onclick="restartCalc()">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Restart
+            </button>
+            <button class="btn-share" onclick="shareResult()">
+              <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share
+            </button>
+            <button class="btn-print" onclick="window.print()">
+              <i class="fa-solid fa-print" aria-hidden="true"></i> Save / Print Report
+            </button>
+          </div>
+          <p class="result-disclaimer">
+            Educational tool based on: Alameda County Study (Berkman &amp; Breslow), Adventist Health Studies 1 &amp; 2, ADA, AHA, ACSM, BTS &amp; WHO guidelines. Not a substitute for professional medical advice. Always consult a qualified healthcare provider.
+          </p>
+        </div>
+
+        <!-- Navigation buttons -->
+        <div class="step-nav" id="step-nav">
+          <button class="btn-back" id="btn-back" onclick="prevStep()" style="display:none" aria-label="Go back to previous step">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back
+          </button>
+          <button class="btn-next" id="btn-next" onclick="nextStep()" aria-label="Continue to next step">
+            Continue <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ NEWSTART ═══════════════ -->
+  <section id="newstart" class="newstart" aria-labelledby="ns-heading">
+    <div class="newstart-inner">
+      <div class="section-label">SDA Health Philosophy</div>
+      <h2 id="ns-heading" class="section-h2" style="color:#fff;">The NEWSTART® Lifestyle Programme</h2>
+      <p style="color:rgba(255,255,255,.65);margin-top:.75rem;max-width:520px;">
+        Developed at Weimar Institute, NEWSTART is the foundation of every SDA Health Expo — eight pillars of evidence-based whole-person wellness.
+      </p>
+      <div class="newstart-grid">
+        <div class="ns-card">
+          <div class="ns-letter">N</div>
+          <div class="ns-word">Nutrition</div>
+          <p class="ns-desc">Whole-food, plant-rich diet. Adventist Health Studies show vegetarians live 7–10 years longer on average.</p>
+        </div>
+        <div class="ns-card">
+          <div class="ns-letter">E</div>
+          <div class="ns-word">Exercise</div>
+          <p class="ns-desc">Regular physical activity reduces cardiovascular disease risk by up to 35%. Guidelines: 150+ min/week moderate intensity.</p>
+        </div>
+        <div class="ns-card">
+          <div class="ns-letter">W</div>
+          <div class="ns-word">Water</div>
+          <p class="ns-desc">Adequate hydration (8+ cups/day) supports metabolism, kidney function, cognitive performance and skin health.</p>
+        </div>
+        <div class="ns-card">
+          <div class="ns-letter">S</div>
+          <div class="ns-word">Sunlight</div>
+          <p class="ns-desc">Moderate sun exposure drives vitamin D synthesis, improving bone density, immunity and mood regulation.</p>
+        </div>
+        <div class="ns-card">
+          <div class="ns-letter">T</div>
+          <div class="ns-word">Temperance</div>
+          <p class="ns-desc">Avoiding harmful substances (alcohol, tobacco, drugs) and practising moderation in all things — proven longevity driver.</p>
+        </div>
+        <div class="ns-card">
+          <div class="ns-letter">A</div>
+          <div class="ns-word">Air</div>
+          <p class="ns-desc">Clean air and deep-breathing habits. Smoking cessation alone adds 8–10 years to life expectancy on average.</p>
+        </div>
+        <div class="ns-card">
+          <div class="ns-letter">R</div>
+          <div class="ns-word">Rest</div>
+          <p class="ns-desc">7–8 hours nightly sleep and one day of rest weekly. Sleep deprivation is linked to obesity, diabetes, and cardiovascular disease.</p>
+        </div>
+        <div class="ns-card">
+          <div class="ns-letter">T</div>
+          <div class="ns-word">Trust in God</div>
+          <p class="ns-desc">Spiritual wellbeing and community connection. Research links religious community with 4–14 years of added life expectancy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ RESEARCH ═══════════════ -->
+  <section id="research" class="section" aria-labelledby="research-heading">
+    <div class="section-label">Evidence Base</div>
+    <h2 id="research-heading" class="section-h2">The Research Behind This Calculator</h2>
+    <p class="section-sub">Built on decades of the most cited longitudinal health studies ever conducted.</p>
+    <div class="research-grid">
+      <div class="research-card">
+        <div class="research-num">9.4 yrs</div>
+        <div class="research-claim">Average lifespan advantage for Adventist vegetarians vs. the general US population</div>
+        <div class="research-src">Adventist Health Study-2 — Loma Linda University, 96,000 participants</div>
+      </div>
+      <div class="research-card">
+        <div class="research-num">7 habits</div>
+        <div class="research-claim">Alameda County Study habits that independently predict 11+ years longer life when all maintained</div>
+        <div class="research-src">Berkman &amp; Breslow (1983), followed 6,928 adults for 28 years</div>
+      </div>
+      <div class="research-card">
+        <div class="research-num">35%</div>
+        <div class="research-claim">Reduced cardiovascular disease risk with regular aerobic exercise (150 min/week)</div>
+        <div class="research-src">AHA Physical Activity Guidelines, 2024 update</div>
+      </div>
+      <div class="research-card">
+        <div class="research-num">+8 yrs</div>
+        <div class="research-claim">Life expectancy regained on average when a long-term smoker quits before age 40</div>
+        <div class="research-src">Jha et al., New England Journal of Medicine, 2013</div>
+      </div>
+      <div class="research-card">
+        <div class="research-num">120/80</div>
+        <div class="research-claim">Blood pressure threshold — above this, cardiovascular risk doubles for every 20/10 mmHg increase</div>
+        <div class="research-src">AHA/ACC Hypertension Guidelines, 2023</div>
+      </div>
+      <div class="research-card">
+        <div class="research-num">Free</div>
+        <div class="research-claim">SDA Health Expos offer all screenings at no cost to the community — available in 200+ countries</div>
+        <div class="research-src">North American Division SDA Health Ministries</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FAQ ═══════════════ -->
+  <section id="faq" class="section" style="padding-top:0" aria-labelledby="faq-heading">
+    <div class="section-label">Common questions</div>
+    <h2 id="faq-heading" class="section-h2">Frequently Asked Questions</h2>
+    <div class="faq-list" role="list">
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          How accurate is the Health Age calculation?
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+        <div class="faq-a" role="region">
+          The calculation is based on validated peer-reviewed research from the Alameda County Study, Adventist Health Studies, ADA, AHA, and ACSM guidelines. It is designed to match the same scoring methodology used by trained volunteers at real SDA Health Expo events. Like any population-level tool, individual results can vary — it should be used for education and motivation, not as a clinical diagnosis.
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          Is my data private? Is anything stored or sent?
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+        <div class="faq-a" role="region">
+          Absolutely. Every calculation happens entirely in your browser using JavaScript — no data is transmitted to any server, stored in any database, or shared with any third party. You can verify this by turning off your internet connection and running the tool — it still works perfectly.
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          What is a real SDA Health Expo?
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+        <div class="faq-a" role="region">
+          SDA (Seventh-day Adventist) Health Expos are free community health screening events run by local churches worldwide. They provide clinical screenings including blood glucose, blood pressure, cholesterol (via finger-prick), body composition, cardiovascular fitness assessment, lung function, and lifestyle counselling — all at no cost to attendees. Events are held across North America, Africa, Europe, Asia, and the Pacific.
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          What is the NEWSTART lifestyle programme?
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+        <div class="faq-a" role="region">
+          NEWSTART is an evidence-based wellness programme developed at Weimar Institute in California. The acronym stands for Nutrition, Exercise, Water, Sunlight, Temperance, Air, Rest, and Trust in God. It forms the philosophical backbone of SDA health ministry and is promoted at Health Expos around the world. Multiple peer-reviewed studies have validated elements of the NEWSTART approach.
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          What do I do if my Health Age is higher than my real age?
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+        <div class="faq-a" role="region">
+          A Health Age higher than your chronological age is a motivating signal — not a cause for panic. Focus on your personalised Action Plan in the results. Most people can reverse a 5–10 year difference within 12–24 months through targeted lifestyle changes. We recommend sharing your results with your doctor and taking them as an opportunity to discuss any clinical values that fall outside the healthy ranges.
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          How do I find a real SDA Health Expo near me?
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+        <div class="faq-a" role="region">
+          Visit <a href="https://www.adventist.org/health/" target="_blank" rel="noopener noreferrer" style="color:var(--g2);font-weight:600;">adventist.org/health</a> or contact your local Seventh-day Adventist church to find upcoming health expo dates. The North American Division (<a href="https://www.nadadventist.org" target="_blank" rel="noopener noreferrer" style="color:var(--g2);font-weight:600;">nadadventist.org</a>) also lists regional events.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">Health Age — SDA Expo Calculator</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">How It Works</a>
+        <a href="#tests">Screenings</a>
+        <a href="#newstart">NEWSTART</a>
+        <a href="#research">Research</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://www.adventist.org/health/" target="_blank" rel="noopener noreferrer">SDA Health Ministry</a>
+      </nav>
+      <p class="footer-copy">
+        Based on the Alameda County Study (Berkman &amp; Breslow), Adventist Health Studies 1 &amp; 2 (Loma Linda University),
+        ADA Diabetes Guidelines, AHA Cardiovascular Guidelines, ACSM Fitness Standards, BTS Peak Flow Norms, WHO BMI &amp; Waist Standards,
+        and the NEWSTART Lifestyle Programme. This tool is for educational purposes only and does not constitute medical advice.
+        Always consult a qualified healthcare professional for diagnosis and treatment.
+      </p>
+      <p class="footer-copy" style="margin-top:.5rem;">
+        © 2026 SDA Health Expo Calculator — Free, Private, No Account Required
+      </p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    /* ── State ── */
+    const form = {
+      age:45, height:168, weight:72, gender:'Female',
+      smoking:'No', exercise:'1-2', sleep:7, breakfast:'Yes', snacks:'No', alcohol:'0-2', diet:'plant',
+      glucose:92, systolic:118, diastolic:76, bodyfat:24, harvard_hr:105, peakflow:480, cholesterol:185, waist:88
+    };
+    let step = 1;
+
+    /* ── Navigation ── */
+    function goTo(n) {
+      if (n > 3 && n <= 4) {
+        collectStep3();
+        renderResults();
+      }
+      document.getElementById('pane-' + step).classList.remove('active');
+      document.getElementById('tab-' + step).classList.remove('active');
+      step = n;
+      document.getElementById('pane-' + step).classList.add('active');
+      const tab = document.getElementById('tab-' + step);
+      tab.classList.add('active');
+
+      // mark done
+      for (let i = 1; i < step; i++) {
+        document.getElementById('tab-' + i).classList.add('done');
+      }
+
+      // progress
+      const pct = (step - 1) / 3 * 100;
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-bar-wrap').setAttribute('aria-valuenow', Math.round(pct));
+
+      // back button
+      document.getElementById('btn-back').style.display = step > 1 ? 'block' : 'none';
+
+      // next button
+      const next = document.getElementById('btn-next');
+      if (step === 4) {
+        next.style.display = 'none';
+        document.getElementById('btn-back').style.display = 'none';
+      } else {
+        next.style.display = 'flex';
+        next.innerHTML = step < 3
+          ? 'Continue <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>'
+          : 'Calculate My Health Age <i class="fa-solid fa-calculator" aria-hidden="true"></i>';
+      }
+
+      window.scrollTo({ top: document.getElementById('calculator').offsetTop - 80, behavior: 'smooth' });
+    }
+
+    function nextStep() {
+      if (step === 1) {
+        if (!validateStep1()) return;
+        collectStep1();
+      }
+      if (step === 2) collectStep2();
+      if (step === 3) collectStep3();
+      goTo(step + 1);
+    }
+
+    function prevStep() { goTo(step - 1); }
+
+    /* ── Collect ── */
+    function collectStep1() {
+      form.age    = parseInt(document.getElementById('age').value)    || 45;
+      form.height = parseFloat(document.getElementById('height').value) || 168;
+      form.weight = parseFloat(document.getElementById('weight').value) || 72;
+    }
+    function collectStep2() {
+      form.exercise  = document.getElementById('exercise').value;
+      form.sleep     = parseFloat(document.getElementById('sleep').value) || 7;
+      form.alcohol   = document.getElementById('alcohol').value;
+      form.diet      = document.getElementById('diet').value;
+    }
+    function collectStep3() {
+      form.glucose     = parseFloat(document.getElementById('glucose').value)     || 92;
+      form.systolic    = parseFloat(document.getElementById('systolic').value)    || 118;
+      form.diastolic   = parseFloat(document.getElementById('diastolic').value)   || 76;
+      form.bodyfat     = parseFloat(document.getElementById('bodyfat').value)     || 24;
+      form.harvard_hr  = parseFloat(document.getElementById('harvard_hr').value)  || 105;
+      form.peakflow    = parseFloat(document.getElementById('peakflow').value)    || 480;
+      form.cholesterol = parseFloat(document.getElementById('cholesterol').value) || 185;
+      form.waist       = parseFloat(document.getElementById('waist').value)       || 88;
+    }
+
+    /* ── Validation ── */
+    function validateStep1() {
+      let ok = true;
+      const age = parseInt(document.getElementById('age').value);
+      const height = parseFloat(document.getElementById('height').value);
+      const weight = parseFloat(document.getElementById('weight').value);
+
+      setErr('age', !age || age < 18 || age > 100);
+      setErr('height', !height || height < 100 || height > 250);
+      setErr('weight', !weight || weight < 30 || weight > 250);
+      if (!age || age < 18 || age > 100) ok = false;
+      if (!height || height < 100 || height > 250) ok = false;
+      if (!weight || weight < 30 || weight > 250) ok = false;
+      return ok;
+    }
+    function setErr(field, isErr) {
+      document.getElementById(field).classList.toggle('error', isErr);
+      const el = document.getElementById(field + '-err');
+      if (el) el.classList.toggle('show', isErr);
+    }
+
+    /* ── Toggle buttons ── */
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const field = btn.dataset.field;
+        const val   = btn.dataset.value;
+        document.querySelectorAll(`.toggle-btn[data-field="${field}"]`).forEach(b => {
+          b.classList.remove('sel');
+          b.setAttribute('aria-checked','false');
+        });
+        btn.classList.add('sel');
+        btn.setAttribute('aria-checked','true');
+        form[field] = val;
+      });
+    });
+
+    /* ── Calculation ── */
+    function calculate() {
+      const heightM = form.height / 100;
+      const bmi = Math.round((form.weight / (heightM * heightM)) * 10) / 10;
+      let adj = 0;
+
+      // Lifestyle
+      if (form.smoking === 'Yes')               adj += 9;
+      if (form.exercise === '3+')               adj -= 3;
+      else if (form.exercise === '0')           adj += 3;
+      if (form.sleep >= 7 && form.sleep <= 8)   adj -= 1.5;
+      else                                      adj += 2;
+      if (form.breakfast === 'Yes')             adj -= 1.5;
+      if (form.snacks === 'No')                 adj -= 1.5;
+      if (form.alcohol === '0-2')               adj -= 1;
+      else if (form.alcohol === '5+')           adj += 4;
+      if (form.diet === 'plant')                adj -= 3;
+      else if (form.diet === 'heavy')           adj += 2;
+
+      // BMI
+      if (bmi < 18.5 || bmi >= 30)             adj += 5;
+      else if (bmi >= 25)                       adj += 3;
+
+      // Glucose
+      if (form.glucose < 100)                   adj -= 2.5;
+      else if (form.glucose < 126)              adj += 4;
+      else                                      adj += 9;
+
+      // BP
+      if (form.systolic < 120 && form.diastolic < 80)       adj -= 2;
+      else if (form.systolic >= 140 || form.diastolic >= 90) adj += 6;
+      else if (form.systolic >= 130 || form.diastolic >= 80) adj += 3;
+
+      // Body fat
+      const idealBF = form.gender === 'Male' ? 18 : 25;
+      if (form.bodyfat > idealBF + 8)           adj += 4;
+      else if (form.bodyfat > idealBF + 4)      adj += 2;
+
+      // Harvard Step
+      if (form.harvard_hr < 100)                adj -= 3;
+      else if (form.harvard_hr > 120)           adj += 5;
+      else if (form.harvard_hr > 110)           adj += 2;
+
+      // Peak flow
+      const predPF = form.gender === 'Male'
+        ? (form.height * 5.5) - (form.age * 0.5) + 150
+        : (form.height * 4.5) - (form.age * 0.5) + 100;
+      const pfPct = (form.peakflow / predPF) * 100;
+      if (pfPct > 90)       adj -= 2;
+      else if (pfPct < 70)  adj += 5;
+
+      // Cholesterol
+      if (form.cholesterol < 200)               adj -= 2;
+      else if (form.cholesterol < 240)          adj += 3;
+      else                                      adj += 7;
+
+      // Waist
+      const waistLimit = form.gender === 'Male' ? 102 : 88;
+      if (form.waist > waistLimit)              adj += 4;
+      else if (form.waist > waistLimit - 8)     adj += 2;
+
+      let healthAge = Math.round(form.age + adj);
+      healthAge = Math.max(18, Math.min(healthAge, form.age + 20));
+
+      // Score
+      let score = 0;
+      if (form.smoking !== 'Yes')                                 score++;
+      if (form.exercise === '3+')                                 score++;
+      if (form.sleep >= 7 && form.sleep <= 8)                     score++;
+      if (form.breakfast === 'Yes')                               score++;
+      if (form.snacks === 'No')                                   score++;
+      if (form.alcohol === '0-2')                                 score++;
+      if (bmi >= 18.5 && bmi < 25)                               score++;
+      if (form.glucose < 100)                                     score++;
+      if (form.systolic < 120 && form.diastolic < 80)            score++;
+      if (form.bodyfat <= idealBF + 5)                           score++;
+      if (form.harvard_hr < 110)                                  score++;
+      if (pfPct > 85)                                             score++;
+      if (form.cholesterol < 200)                                 score++;
+      if (form.waist <= waistLimit)                               score++;
+
+      return { healthAge, diff: healthAge - form.age, bmi, score, adj, pfPct, waistLimit, idealBF };
+    }
+
+    /* ── Render Results ── */
+    function renderResults() {
+      const r = calculate();
+
+      // Big number
+      document.getElementById('result-age').textContent = r.healthAge;
+
+      // Badge
+      const badge = document.getElementById('result-badge');
+      if (r.diff < 0) {
+        badge.textContent = '🎉 ' + Math.abs(r.diff) + ' years YOUNGER than your real age';
+        badge.className = 'result-badge badge-good';
+      } else if (r.diff > 0) {
+        badge.textContent = '📈 ' + r.diff + ' years OLDER than your real age';
+        badge.className = 'result-badge badge-warn';
+      } else {
+        badge.textContent = '🎯 Your Health Age matches your real age';
+        badge.className = 'result-badge badge-good';
+      }
+
+      // Metrics
+      setMetric('bmi-val', 'bmi-tag', r.bmi,
+        r.bmi < 18.5 ? ['Underweight','tag-warn'] : r.bmi < 25 ? ['Healthy','tag-good'] : r.bmi < 30 ? ['Overweight','tag-warn'] : ['Obese','tag-bad']);
+
+      setMetric('gluc-val', 'gluc-tag', form.glucose + ' mg/dL',
+        form.glucose < 100 ? ['Normal','tag-good'] : form.glucose < 126 ? ['Pre-diabetic','tag-warn'] : ['Diabetic','tag-bad']);
+
+      setMetric('bp-val', 'bp-tag', form.systolic + '/' + form.diastolic,
+        form.systolic < 120 && form.diastolic < 80 ? ['Optimal','tag-good'] :
+        form.systolic >= 140 || form.diastolic >= 90 ? ['High','tag-bad'] : ['Elevated','tag-warn']);
+
+      setMetric('chol-val', 'chol-tag', form.cholesterol + ' mg/dL',
+        form.cholesterol < 200 ? ['Desirable','tag-good'] : form.cholesterol < 240 ? ['Borderline','tag-warn'] : ['High','tag-bad']);
+
+      // Score bar
+      document.getElementById('score-num').textContent = r.score;
+      setTimeout(() => {
+        const pct = Math.round(r.score / 14 * 100);
+        document.getElementById('score-bar').style.width = pct + '%';
+        document.getElementById('score-bar-wrap').setAttribute('aria-valuenow', r.score);
+      }, 100);
+
+      // Breakdown
+      const waistOk = form.waist <= r.waistLimit;
+      const bpAdj = form.systolic < 120 && form.diastolic < 80 ? -2 : form.systolic >= 140 || form.diastolic >= 90 ? +6 : +3;
+      const steps = [
+        {emoji:'🚭', name:'Smoking',      adj: form.smoking==='Yes' ? +9 : -1},
+        {emoji:'🏃', name:'Exercise',     adj: form.exercise==='3+' ? -3 : form.exercise==='0' ? +3 : 0},
+        {emoji:'😴', name:'Sleep',        adj: form.sleep >= 7 && form.sleep <= 8 ? -1.5 : +2},
+        {emoji:'🍳', name:'Breakfast',    adj: form.breakfast==='Yes' ? -1.5 : 0},
+        {emoji:'🍎', name:'No Snacking',  adj: form.snacks==='No' ? -1.5 : 0},
+        {emoji:'🍷', name:'Alcohol',      adj: form.alcohol==='0-2' ? -1 : form.alcohol==='5+' ? +4 : 0},
+        {emoji:'🥗', name:'Diet',         adj: form.diet==='plant' ? -3 : form.diet==='heavy' ? +2 : 0},
+        {emoji:'⚖️', name:'BMI',          adj: r.bmi < 25 && r.bmi >= 18.5 ? 0 : r.bmi < 30 ? +3 : +5},
+        {emoji:'🩸', name:'Blood Glucose',adj: form.glucose < 100 ? -2.5 : form.glucose < 126 ? +4 : +9},
+        {emoji:'❤️', name:'Blood Pressure',adj: bpAdj},
+        {emoji:'🧪', name:'Cholesterol',  adj: form.cholesterol < 200 ? -2 : form.cholesterol < 240 ? +3 : +7},
+        {emoji:'📏', name:'Body Fat',     adj: form.bodyfat <= r.idealBF + 5 ? 0 : form.bodyfat <= r.idealBF + 8 ? +2 : +4},
+        {emoji:'🏅', name:'Step Test',    adj: form.harvard_hr < 100 ? -3 : form.harvard_hr > 120 ? +5 : form.harvard_hr > 110 ? +2 : 0},
+        {emoji:'🌬️', name:'Peak Flow',   adj: r.pfPct > 90 ? -2 : r.pfPct < 70 ? +5 : 0},
+        {emoji:'📐', name:'Waist',        adj: waistOk ? 0 : form.waist > r.waistLimit ? +4 : +2},
+      ];
+
+      document.getElementById('breakdown-grid').innerHTML = steps.map(s => {
+        const cls = s.adj < 0 ? 'bk-pos' : s.adj > 0 ? 'bk-neg' : 'bk-neu';
+        const sign = s.adj > 0 ? '+' : '';
+        return `
+          <div class="breakdown-item">
+            <div class="bk-left">
+              <span class="bk-emoji" aria-hidden="true">${s.emoji}</span>
+              <span class="bk-name">${s.name}</span>
+            </div>
+            <span class="bk-val ${cls}">${s.adj === 0 ? '±0' : sign + s.adj} yrs</span>
+          </div>`;
+      }).join('');
+
+      // Action plan
+      const actions = [];
+      if (form.smoking === 'Yes')
+        actions.push({icon:'fa-ban', text:'<strong>Quit smoking</strong> — the single highest-impact change you can make. Quitting before 40 adds up to 8 years of life expectancy (NEJM, 2013).'});
+      if (form.exercise !== '3+')
+        actions.push({icon:'fa-person-running', text:'<strong>Increase exercise</strong> to at least 150 min/week of moderate-intensity activity. Aim for 3+ days to unlock the maximum cardiovascular benefit.'});
+      if (!(form.sleep >= 7 && form.sleep <= 8))
+        actions.push({icon:'fa-moon', text:'<strong>Optimise sleep</strong> to 7–8 hours per night. Both under- and over-sleeping are independently linked to metabolic disease and shorter lifespan.'});
+      if (form.glucose >= 100)
+        actions.push({icon:'fa-droplet', text:'<strong>Address blood glucose</strong> — speak with your doctor. A fasting glucose of ' + form.glucose + ' mg/dL places you in the ' + (form.glucose < 126 ? 'pre-diabetic' : 'diabetic') + ' range. Diet and exercise can reverse pre-diabetes in many cases.'});
+      if (form.systolic >= 130)
+        actions.push({icon:'fa-heart', text:'<strong>Lower blood pressure</strong> — target below 120/80 mmHg. Reduce sodium, increase potassium-rich foods, exercise, and manage stress. Consult your physician.'});
+      if (form.cholesterol >= 200)
+        actions.push({icon:'fa-vial', text:'<strong>Reduce cholesterol</strong> — add more soluble fibre (oats, legumes), nuts, and plant sterols. Limit saturated fats. Your reading of ' + form.cholesterol + ' mg/dL is ' + (form.cholesterol < 240 ? 'borderline' : 'high') + '.'});
+      if (form.harvard_hr > 115)
+        actions.push({icon:'fa-person-walking', text:'<strong>Build cardiorespiratory fitness</strong> — your step test recovery HR of ' + form.harvard_hr + ' bpm suggests room for improvement. Brisk walking, cycling, and swimming are excellent starting points.'});
+      if (!waistOk)
+        actions.push({icon:'fa-ruler-horizontal', text:'<strong>Reduce waist circumference</strong> — your ' + form.waist + ' cm waist exceeds the ' + r.waistLimit + ' cm metabolic risk threshold. This is the #1 modifiable marker for metabolic syndrome.'});
+      if (form.diet !== 'plant')
+        actions.push({icon:'fa-leaf', text:'<strong>Shift toward a plant-rich diet</strong> — Adventist Health Studies show vegetarians and vegans have significantly lower rates of obesity, diabetes, heart disease, and some cancers.'});
+
+      if (actions.length === 0)
+        actions.push({icon:'fa-star', text:'<strong>Outstanding profile!</strong> You\'re meeting virtually all the criteria used at real SDA Health Expos. Keep up your current habits and schedule regular check-ups with your doctor to maintain this excellent health age.'});
+
+      document.getElementById('action-list').innerHTML = actions.map(a => `
+        <div class="action-item">
+          <i class="fa-solid ${a.icon} action-icon" aria-hidden="true"></i>
+          <p class="action-text">${a.text}</p>
+        </div>`).join('');
+    }
+
+    function setMetric(valId, tagId, val, [label, cls]) {
+      document.getElementById(valId).textContent = val;
+      const tag = document.getElementById(tagId);
+      tag.textContent = label;
+      tag.className = 'metric-tag ' + cls;
+    }
+
+    /* ── UI Helpers ── */
+    function restartCalc() { location.reload(); }
+
+    function toggleFaq(btn) {
+      const isOpen = btn.classList.contains('open');
+      document.querySelectorAll('.faq-q').forEach(q => {
+        q.classList.remove('open');
+        q.setAttribute('aria-expanded','false');
+        q.nextElementSibling.classList.remove('open');
+      });
+      if (!isOpen) {
+        btn.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        btn.nextElementSibling.classList.add('open');
+      }
+    }
+
+    async function shareResult() {
+      const text = `I just took the SDA Health Expo Assessment — discover your Health Age for free!`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'My Health Age Result', text, url: window.location.href });
+        } catch(e) { /* cancelled */ }
+      } else {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast('Link copied to clipboard!');
+        } catch(e) { showToast('Copy this link: ' + window.location.href); }
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    /* ── Back to top ── */
+    window.addEventListener('scroll', () => {
+      document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+    }, { passive: true });
+
+    /* ── Mobile nav ── */
+    document.getElementById('nav-toggle').addEventListener('click', function() {
+      const links = document.getElementById('nav-links');
+      const open = links.classList.toggle('open');
+      this.setAttribute('aria-expanded', open);
+      this.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    });
+
+    // Close nav on link click
+    document.querySelectorAll('#nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('nav-links').classList.remove('open');
+        document.getElementById('nav-toggle').setAttribute('aria-expanded','false');
+        document.getElementById('nav-toggle').querySelector('i').className = 'fa-solid fa-bars';
+      });
+    });
+
+    /* ── PWA Manifest (inline) ── */
+    const manifest = {
+      name: 'Health Age Calculator — SDA Expo',
+      short_name: 'Health Age',
+      description: 'Discover your biological age with 8 clinical screenings from SDA Health Expos.',
+      start_url: './',
+      display: 'standalone',
+      background_color: '#064e3b',
+      theme_color: '#064e3b',
+      icons: [
+        { src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%23065f46"/><text y=".9em" font-size="80" x="10">💚</text></svg>', sizes: '192x192', type: 'image/svg+xml' }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+    document.getElementById('pwa-manifest-link').href = URL.createObjectURL(blob);
+  </script>
+
+</body>
+</html>
